@@ -1,0 +1,82 @@
+<div class="card">
+  <div class="card-header bg-warning text-dark">
+    <h5 class="mb-0">
+      <i class="bi bi-bell"></i> Alerte de Prix
+    </h5>
+  </div>
+  <div class="card-body">
+    <p class="text-muted">
+      Recevez un email lorsque le prix descend en dessous de votre seuil.
+    </p>
+
+    <!-- Success Message -->
+    <div *ngIf="success" class="alert alert-success alert-dismissible fade show" role="alert">
+      <i class="bi bi-check-circle-fill"></i>
+      <strong>Alerte créée!</strong> Vous recevrez un email si le prix descend en dessous de {{ targetPrice || 'votre seuil' }} TND.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" (click)="success = false"></button>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <strong>Erreur:</strong> {{ error }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" (click)="error = null"></button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #alertForm="ngForm">
+      <div class="mb-3">
+        <label for="alertEmail" class="form-label">
+          <i class="bi bi-envelope"></i> Email *
+        </label>
+        <input 
+          type="email" 
+          id="alertEmail"
+          class="form-control" 
+          placeholder="votre.email@exemple.com"
+          [(ngModel)]="email"
+          name="email"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label for="targetPrice" class="form-label">
+          <i class="bi bi-tag"></i> Prix cible (TND) *
+        </label>
+        <div class="input-group">
+          <input 
+            type="number" 
+            id="targetPrice"
+            class="form-control" 
+            [placeholder]="'Ex: ' + (getCurrentPrice() - 100)"
+            [(ngModel)]="targetPrice"
+            name="targetPrice"
+            min="1"
+            step="0.01"
+            required>
+          <span class="input-group-text">TND</span>
+        </div>
+        <div class="form-text">
+          Prix actuel: <strong>{{ getCurrentPrice() }} TND</strong>
+        </div>
+      </div>
+
+      <div class="d-grid">
+        <button 
+          type="submit" 
+          class="btn btn-warning"
+          [disabled]="loading || !email || !targetPrice || targetPrice <= 0">
+          <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+          <i class="bi bi-bell-fill" *ngIf="!loading"></i>
+          {{ loading ? 'Création...' : 'Créer Alerte Prix' }}
+        </button>
+      </div>
+    </form>
+
+    <!-- Current Alerts Info -->
+    <hr>
+    <small class="text-muted">
+      <i class="bi bi-info-circle"></i>
+      Les alertes sont sauvegardées localement dans votre navigateur pour cette session.
+    </small>
+  </div>
+</div>

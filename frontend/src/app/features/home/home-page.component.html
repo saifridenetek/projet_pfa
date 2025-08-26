@@ -1,0 +1,43 @@
+<div class="container-fluid">
+  <!-- Hero Section -->
+  <section class="bg-primary text-white py-5 mb-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold">Comparez les prix des climatiseurs en Tunisie</h1>
+          <p class="lead">Trouvez le meilleur prix pour votre climatiseur parmi tous les sites e-commerce tunisiens</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <!-- Filter Section -->
+    <app-filter (filtersChanged)="onFiltersChanged($event)"></app-filter>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="text-center my-4">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Chargement...</span>
+      </div>
+    </div>
+
+    <!-- Error Message -->
+    <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+      <strong>Erreur:</strong> {{ error }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <!-- Cheapest Products Section -->
+    <app-cheapest-products 
+      [products]="cheapestProducts" 
+      [loading]="loadingCheapest">
+    </app-cheapest-products>
+
+    <!-- All Products Section -->
+    <app-product-list 
+      [products]="products" 
+      [loading]="loadingProducts">
+    </app-product-list>
+  </div>
+</div>

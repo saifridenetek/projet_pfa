@@ -1,0 +1,71 @@
+<!-- Filters Section -->
+<section class="bg-light py-4 mb-4">
+  <div class="container">
+    <h3 class="mb-3"><i class="bi bi-funnel"></i> Filtrer les climatiseurs</h3>
+    <form (ngSubmit)="onSubmit()" #filterForm="ngForm">
+      <div class="row g-3">
+        <div class="col-md-2">
+          <label for="brand" class="form-label">Marque</label>
+          <select id="brand" class="form-select" [(ngModel)]="filters.brand" name="brand">
+            <option value="">Toutes</option>
+            <option value="LG">LG</option>
+            <option value="Samsung">Samsung</option>
+            <option value="Beko">Beko</option>
+            <option value="Midea">Midea</option>
+            <option value="Gree">Gree</option>
+          </select>
+        </div>
+        
+        <div class="col-md-2">
+          <label for="btu" class="form-label">BTU</label>
+          <select id="btu" class="form-select" [(ngModel)]="filters.btu" name="btu">
+            <option value="">Tous</option>
+            <option value="9000">9000 BTU</option>
+            <option value="12000">12000 BTU</option>
+            <option value="18000">18000 BTU</option>
+            <option value="24000">24000 BTU</option>
+          </select>
+        </div>
+        
+        <div class="col-md-2">
+          <label for="mode" class="form-label">Mode</label>
+          <select id="mode" class="form-select" [(ngModel)]="filters.mode" name="mode">
+            <option value="">Tous</option>
+            <option value="FROID">Froid</option>
+            <option value="CHAUD_FROID">Chaud & Froid</option>
+          </select>
+        </div>
+        
+        <div class="col-md-2">
+          <label for="inverter" class="form-label">Inverter</label>
+          <select id="inverter" class="form-select" [(ngModel)]="filters.inverter" name="inverter">
+            <option value="">Tous</option>
+            <option [ngValue]="true">Oui</option>
+            <option [ngValue]="false">Non</option>
+          </select>
+        </div>
+        
+        <div class="col-md-2">
+          <label for="availability" class="form-label">Disponibilité</label>
+          <select id="availability" class="form-select" [(ngModel)]="filters.availability" name="availability">
+            <option value="">Toutes</option>
+            <option value="EN_STOCK">En Stock</option>
+            <option value="SUR_COMMANDE">Sur Commande</option>
+            <option value="EPUISE">Épuisé</option>
+          </select>
+        </div>
+        
+        <div class="col-md-2 d-flex align-items-end">
+          <div class="d-grid gap-2 w-100">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-search"></i> Appliquer
+            </button>
+            <button type="button" class="btn btn-outline-secondary" (click)="resetFilters()">
+              <i class="bi bi-arrow-clockwise"></i> Réinitialiser
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

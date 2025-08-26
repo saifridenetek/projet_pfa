@@ -1,0 +1,7 @@
+/* Add your styles here */
+
+.main-content {
+  min-height: calc(100vh - 120px); /* Adjust based on header/footer height */
+  padding-top: 20px;
+  padding-bottom: 20px;
+}

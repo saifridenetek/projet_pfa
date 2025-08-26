@@ -1,0 +1,26 @@
+id	source	product_id	reference_produit	url	description	disponibilite	warranty_years	color	main_image_url	scraping_date	created_at
+1	tunisianet	85474	CRISTOR-09K-INV	https://www.tunisianet.com.tn/climatiseur-tunisie-chaud-froid/85474-climatiseur-cristor-by-condor-9000btu-chaud-froid-tropicalise-inverter-t3-cristor-09k-inv.html	Climatiseur CRISTOR by CONDORTROPICALISÉ INVERTER- Puissance :9000 BTU/H- Mode de refroidissement :Chaud / Froid- Classe énergétique :2- Classe Climatique :T3- Type de Gaz :R410A-  Smart : Non -Garantie 3 ans	En Stock	3	Blanc	https://www.tunisianet.com.tn/426896-large/climatiseur-cristor-by-condor-9000btu-chaud-froid-tropicalise-inverter-t3-cristor-09k-inv.jpg	Mon Aug 25 2025 17:38:41 GMT+0200 (Central European Summer Time)	Mon Aug 25 2025 17:38:41 GMT+0200 (Central European Summer Time)
+2	tunisianet	83953	SABW12H-W	https://www.tunisianet.com.tn/climatiseur-tunisie-chaud-froid/83953-climatiseur-saba-12000-btu-chaudfroid-blanc-sabw12h-w.html	Climatiseur SABAON/FF- Puissance :12000 BTU/H- Mode de refroidissement :Chaud & Froid- Classe énergétique :2- Type de Gaz :R410A-  Smart : Non -Garantie 3 ans	En Stock	3	Blanc	https://www.tunisianet.com.tn/418578-large/climatiseur-saba-12000-btu-chaudfroid-blanc-sabw12h-w.jpg	Mon Aug 25 2025 17:38:42 GMT+0200 (Central European Summer Time)	Mon Aug 25 2025 17:38:41 GMT+0200 (Central European Summer Time)
+3	tunisianet	64751	M-91CFTS	https://www.tunisianet.com.tn/climatiseur-tunisie-chaud-froid/64751-climatiseur-biolux-chaud-et-froid-tropical-smart-9000-btu-garantie-5-ans.html	Climatiseur BIOLUXTropicalisé ON/OFF- Puissance :9000 BTU/H- Mode de refroidissement :Chaud & Froid- Classe énergétique :2- Classe Climatique :T3- Type de Gaz :R410A-  Smart : Oui  -Garantie 5 ans	En Stock	5	Blanc	https://www.tunisianet.com.tn/304793-large/climatiseur-biolux-chaud-et-froid-tropical-smart-9000-btu-garantie-5-ans.jpg	Mon Aug 25 2025 17:38:43 GMT+0200 (Central European Summer Time)	Mon Aug 25 2025 17:38:42 GMT+0200 (Central European Summer Time)
+4	tunisianet	76615	IRISAZAO12	https://www.tunisianet.com.tn/climatiseur-tunisie-chaud-froid/76615-climatiseur-iris-azao-12000-btu-inverter-tropicalise-chaud-froid-garantie-3-ans.html	ClimatiseurIRIS AZAO+Tropicalisé INVERTER- Puissance :12000 BTU/H- Mode de refroidissement :Chaud & Froid- Classe énergétique :1- Classe Climatique :T3Parfait pour des températures élevées-Tropical Pro:fonctionnement stable jusqu’à60 °C- Type de Gaz :R410A -Consommation d'électricité par an:480 KWh (en mode Refroidissement)- Dimensions : 768 x 299 x 201mm(Intérieur)/ 705 x 279 x 530mm(Extérieur)-  Smart : Non -Garantie 3 ans (Compresseur LG)Avec la Fonction Follow Me: Grâce à un capteur intégré dans la télécommande, le climatiseur est en mesure de détecter la température de la pièce, ce qui lui permet de régler automatiquement la température en fonction de la température où se trouve la télécommande	En Stock	3	Blanc	https://www.tunisianet.com.tn/376375-large/climatiseur-iris-azao-12000-btu-inverter-tropicalise-chaud-froid-garantie-3-ans.jpg	Mon Aug 25 2025 17:38:43 GMT+0200 (Central European Summer Time)	Mon Aug 25 2025 17:38:43 GMT+0200 (Central European Summer Time)
+5	tunisianet	85641	BIOLUX-9K-INV	https://www.tunisianet.com.tn/climatiseur-tunisie-chaud-froid/85641-climatiseur-inverter-biolux-9000btu-chaudfroid-smart-garantie-5ans.html	Climatiseur BIOLUXINVERTER- Puissance :9000 BTU/H- Mode de refroidissement :Chaud / Froid- Classe énergétique :1- Type de Gaz :R410A-  Smart : Oui  -Garantie 5 ans	En Stock	5	Noir	https://www.tunisianet.com.tn/427593-large/climatiseur-inverter-biolux-9000btu-chaudfroid-smart-garantie-5ans.jpg	Mon Aug 25 2025 17:38:44 GMT+0200 (Central European Summer Time)	Mon Aug 25 2025 17:38:43 GMT+0200 (Central European Summer Time)
+
+
+
+
+
+id	reference_produit	brand	btu	inverter	cooling_mode
+1	CRISTOR-09K-INV	Condor	9000	1	Chaud & Froid
+2	SABW12H-W	SABA	12000	0	Chaud & Froid
+3	M-91CFTS	Biolux	9000	0	Chaud & Froid
+4	IRISAZAO12	IRIS	12000	1	Chaud & Froid
+5	BIOLUX-9K-INV	Biolux	9000	1	Chaud & Froid
+
+
+
+id	product_id	price_before_discount	final_price	recorded_at
+1	1	1199	1149	Mon Aug 25 2025 17:38:41 GMT+0200 (Central European Summer Time)
+2	2	1299	1249	Mon Aug 25 2025 17:38:41 GMT+0200 (Central European Summer Time)
+3	3	1285	1285	Mon Aug 25 2025 17:38:42 GMT+0200 (Central European Summer Time)
+4	4	1529	1299	Mon Aug 25 2025 17:38:43 GMT+0200 (Central European Summer Time)
+5	5	1359	1359	Mon Aug 25 2025 17:38:43 GMT+0200 (Central European Summer Time)

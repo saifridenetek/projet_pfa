@@ -1,0 +1,321 @@
+🎓 **Titre du projet :**
+Comparateur web des prix des climatiseurs en Tunisie avec suivi de l’évolution des prix et alertes personnalisées.
+
+---
+
+🎯 **Objectif principal :**  
+Développer une application web qui :
+1. Récupère automatiquement les données des climatiseurs sur des sites e-commerce tunisiens (Tunisianet, Mytek).
+2. Permet aux utilisateurs de consulter et comparer les prix.
+3. Affiche un historique de prix.
+4. Permet de créer des alertes personnalisées .
+
+---
+
+🧑‍🎓 **Contexte étudiant :**  
+- Je suis étudiant en 2ᵉ année informatique.  
+- Je veux un projet simple techniquement.  
+- Je ne suis pas encore à l’aise avec le scraping, l’architecture Spring ou les outils avancés.
+
+---
+
+🔧 **Technologies choisies :**
+
+- **Scraping** : Python + BeautifulSoup (exécution manuelle pour le momment et apres faire une execution automatique )
+- **Base de données** : MySQL
+- **Backend** : Spring Boot REST (récupération des données depuis la DB après scraping) Swagger, JPA
+- **Frontend** : Angular + Bootstrap
+- **Envoi mail** : SMTP 
+- **Graphique historique prix** : Chart.js
+
+---
+
+📚 **Fonctionnalités principales prévues :**
+
+1. Scraping d’un ou deux sites pour récupérer les climatiseurs (titre, prix, image, lien, description, et caracteristique ).
+2. Stockage en base de données.
+3. API REST avec Spring Boot pour exposer les données.
+4. Frontend Angular pour :
+   - Voir la liste des produits
+   - Voir une fiche produit avec les prix
+   - Visualiser l’évolution des prix sous forme de graphique
+5. Création d’alerte de prix (simple input pour l'adresse mail)
+
+---
+
+✨ **Fonctionnalités secondaires (bonus si temps disponible) :**
+- Authentification utilisateur
+- Favoris / liste de suivi
+- Recommandation IA (budget, pièce, marque)
+- Note qualité/prix par IA
+- Notifications email automatiques
+- Ajout d’autres sites (Darty, Carrefour)
+
+---
+
+database strcutre 
+
+USE climatiseurs_db;
+
+-- Table principale des produits (liée aux sites et prix)
+CREATE TABLE IF NOT EXISTS products (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    source VARCHAR(20) NOT NULL COMMENT 'Ex: mytek, tunisianet',
+    product_id VARCHAR(100) NOT NULL COMMENT 'ID interne du site',
+    reference_produit VARCHAR(255) NOT NULL COMMENT 'Référence produit (clé externe)',
+    
+    url VARCHAR(512) NOT NULL,
+    description TEXT,
+    disponibilite ENUM('En Stock', 'Sur Commande', 'Epuisé') NOT NULL,
+    warranty_years INT NULL COMMENT 'annees de garantie',
+    color VARCHAR(100) NULL COMMENT 'Couleur du produit',
+    main_image_url VARCHAR(512) NOT NULL,
+    
+    scraping_date DATETIME NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    UNIQUE KEY unique_product_source (source, product_id, scraping_date),
+    INDEX idx_source_scraping (source, scraping_date),
+    INDEX idx_reference (reference_produit)
+);
+
+-- Table des caractéristiques produit (unique par référence produit)
+CREATE TABLE IF NOT EXISTS product_caracteristiques (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reference_produit VARCHAR(255) NOT NULL UNIQUE COMMENT 'Identifiant produit unique',
+    
+    brand VARCHAR(100) NOT NULL,
+    btu INT NOT NULL COMMENT 'Puissance frigorifique',
+    inverter BOOLEAN DEFAULT FALSE,
+    cooling_mode ENUM('Froid', 'Chaud & Froid') DEFAULT 'Froid' COMMENT 'Mode de refroidissement',
+    
+    CONSTRAINT fk_product_reference FOREIGN KEY (reference_produit) REFERENCES products(reference_produit)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+-- Table pour l'historique des prix
+CREATE TABLE IF NOT EXISTS price_history (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NOT NULL,
+    price_before_discount DECIMAL(10,2) NULL,
+    final_price DECIMAL(10,2) NOT NULL,
+    recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    INDEX idx_product_history (product_id, recorded_at)
+);
+
+-- Table pour les alertes prix
+CREATE TABLE IF NOT EXISTS price_alerts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    product_id INT NOT NULL,
+    target_price DECIMAL(10,2) NOT NULL,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    INDEX idx_user_alerts (email, is_active)
+);
+
+ **Architecture du projet** :
+[Python Scraper] ---> [MySQL DB] <--- [Spring Boot Backend] <--- [Angular Frontend]
+
+i want to do the [Spring Boot Backend] <--- [Angular Frontend]
+
+---
+
+utiliser la derniere version d'Angular
+Je vais structurer ça sous forme **composants Angular** bien organisés, avec le contenu prévu pour chaque partie.
+
+---
+
+## 🏠 **Page d’accueil (`HomePageComponent`)**
+
+### **1. Header (`HeaderComponent`)**
+
+* **Contenu :**
+
+  * Logo du site (ex: *ClimaCompare*).
+  * Barre de navigation simple :
+
+    * Accueil
+    * Tous les climatiseurs
+    * A propos
+    * Contact
+  * recherche rapide (input texte pour chercher par marque ou référence).
+
+---
+
+### **2. Section Filtres (`FilterComponent`)**
+
+* **Filtres disponibles :**
+
+  * **Marque** (LG, Samsung, Beko, etc.)
+  * **BTU** (9000, 12000, 18000, 24000)
+  * **Mode** (Froid | Chaud & Froid)
+  * **Inverter** (Oui / Non)
+  * **Disponibilité** (En stock, Sur commande, Épuisé)
+* **UI :**
+
+  * Formulaire et bouton **Appliquer filtre**.
+
+---
+
+### **3. Liste des climatiseurs les moins chers (`CheapestProductsComponent`)**
+
+* Affiche les **5 produits les moins chers** (par prix final).
+* Carte produit :
+
+  * Image
+  * Nom produit
+  * Prix le plus bas actuel
+  * Bouton **Voir détails**.
+
+---
+
+### **4. Liste de tous les climatiseurs (`ProductListComponent`)**
+
+* Pagination (10 produits par page).
+* Chaque produit affiché dans une carte avec :
+
+  * Image
+  * Titre
+  * Prix minimal
+  * Bouton **Voir détails**.
+
+---
+
+### **5. Footer (`FooterComponent`)**
+
+* **Contenu :**
+  * Texte copyright : *© 2025 ClimaCompare – Tous droits réservés*
+
+---
+
+---
+
+## 📄 **Page de détails produit (`ProductDetailPageComponent`)**
+
+### **1. Informations générales (`ProductInfoComponent`)**
+
+* Grande image du produit.
+* Titre complet du climatiseur.
+* Description (caractéristiques principales : BTU, Inverter, couleur, garantie).
+
+---
+
+### **2. Liens vers sites partenaires (`ProductLinksComponent`)**
+
+* Tableau ou cartes avec :
+
+  * **Nom du site** (Mytek, Tunisianet).
+  * **Lien direct vers le produit**.
+  * **Prix actuel** sur ce site.
+
+---
+
+### **3. Historique des prix (`PriceHistoryComponent`)**
+
+* Graphique Chart.js montrant l’évolution du **prix le moins cher** dans le temps (comparaison Mytek vs Tunisianet).
+* Courbes colorées par site avec possibilité de filtrage sur 3 mois , 6 mois , 1 ans
+
+---
+
+### **4. Alertes prix (`PriceAlertComponent`)**
+
+* Formulaire avec :
+  * Champ **Email**.
+  * Champ **Prix cible**.
+  * Bouton **Activer alerte**.
+* Indication de l’état : (✅ Alerte activée | ❌ Alerte désactivée).
+l'alert est sauvegarder dans les session ou le local storage par utlisateur car aujourd'uit on'a pas de profile utlisateur connecté
+---
+
+## 📂 **Architecture Angular proposée**
+
+```
+src/app/
+ ├─ core/
+ │   ├─ header/
+ │   ├─ footer/
+ │   └─ services/ (API calls)
+ │
+ ├─ features/
+ │   ├─ home/
+ │   │   ├─ filter/
+ │   │   ├─ cheapest-products/
+ │   │   └─ product-list/
+ │   │
+ │   └─ product-detail/
+ │       ├─ product-info/
+ │       ├─ product-links/
+ │       ├─ price-history/
+ │       └─ price-alert/
+ │
+ └─ shared/   (components réutilisables, pipes, directives)
+
+```
+
+---
+
+--
+
+## 🎨 **2. UI/UX Behaviors**
+
+* **Loading states** → Show spinner while data loads.
+* **Empty states** → If no products match filters, show message *"Aucun climatiseur trouvé"*.
+* **Error handling** → If API fails, show friendly error message, not raw JSON.
+* **Pagination** → Standard Angular Material pagination (or Bootstrap pagination).
+* **Filters** → Can be combined (e.g., brand + BTU).
+
+---
+
+## 🧱 **3. Component Communication**
+
+* `FilterComponent` emits selected filters → triggers API call in `ProductListComponent`.
+* `CheapestProductsComponent` just calls a backend endpoint like `/api/products/cheapest?limit=5`.
+* `PriceHistoryComponent` uses Chart.js with data from `/api/products/{id}/history`.
+
+---
+
+## 📐 **4. Styling & Layout**
+
+* Use **Bootstrap Grid** (or Angular Material if you prefer).
+* Cards for product list.
+* Header and footer are fixed across pages.
+* Responsive design (mobile: 1 column, desktop: 3–4 columns).
+
+---
+
+## 🔔 **5. Alerts Feature Clarification**
+
+* After user submits alert:
+
+  * Show success message (*"Votre alerte a été activée"*)
+  * Save in DB as `is_active = true`.
+* Later (bonus) → backend cron can check prices and send email when condition is met.
+
+---
+
+
+---
+
+## 🌍 5. **Deployment Setup**
+
+* Backend: runs on port `8080`.
+* Frontend: runs on port `4200`.
+* During dev: use `proxy.conf.json` in Angular to forward `/api` → `http://localhost:8080/api`.
+
+---
+
+## 🖌️ 6. **UI/UX Guidelines**
+
+* Mobile first design (Bootstrap grid or Angular Material).
+* Show a placeholder image if product has no image.
+* Show “à partir de X TND” if multiple site prices exist.
+* Chart colors:
+
+  * 🔵 Mytek
+  * 🟢 Tunisianet
+

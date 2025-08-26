@@ -1,0 +1,15 @@
+<div class="row">
+  <div class="col-md-6">
+    <img [src]="product?.mainImageUrl || 'assets/placeholder.png'" class="img-fluid" alt="Image produit">
+  </div>
+  <div class="col-md-6">
+    <h2>Climatiseur {{ product?.caracteristiques?.brand }}</h2>
+    <p>{{ product?.description }}</p>
+    <ul>
+      <li>BTU: {{ product?.caracteristiques?.btu }}</li>
+      <li>Inverter: {{ product?.caracteristiques?.inverter ? 'Oui' : 'Non' }}</li>
+      <li>Couleur: {{ product?.color }}</li>
+      <li>Garantie: {{ product?.warrantyYears }} ans</li>
+    </ul>
+  </div>
+</div>
