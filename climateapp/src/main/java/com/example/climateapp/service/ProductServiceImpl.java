@@ -1,5 +1,6 @@
 package com.example.climateapp.service;
 
+import com.example.climateapp.dto.PriceHistoryDTO;
 import com.example.climateapp.entity.Product;
 import com.example.climateapp.entity.ProductCaracteristiques;
 import com.example.climateapp.entity.PriceHistory;
@@ -10,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class ProductServiceImpl implements ProductService {
@@ -35,8 +37,11 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public List<PriceHistory> getPriceHistory(Integer id) {
-        return priceHistoryRepository.findByProductId(id);
+    public List<PriceHistoryDTO> getPriceHistory(Integer id) {
+        List<PriceHistory> priceHistories = priceHistoryRepository.findByProductId(id);
+        return priceHistories.stream()
+                .map(PriceHistoryDTO::new)
+                .collect(Collectors.toList());
     }
 
     @Override

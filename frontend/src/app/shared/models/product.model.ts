@@ -27,6 +27,7 @@ export interface ProductCaracteristiques {
 export interface PriceHistory {
   id: number;
   productId: number;
+  productSource: string;
   priceBeforeDiscount?: number;
   finalPrice: number;
   recordedAt: string;

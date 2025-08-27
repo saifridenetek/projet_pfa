@@ -100,3 +100,19 @@ Once connection is verified:
 2. Add real data to your database
 3. Test all CRUD operations
 4. Add error handling in components
+
+
+
+
+
+INSERT INTO price_history (product_id, price_before_discount, final_price, recorded_at)
+VALUES
+-- Mytek prices
+(2, 1200.00, 1100.00, DATE_SUB(NOW(), INTERVAL 1 YEAR)),
+(2, 1150.00, 1050.00, DATE_SUB(NOW(), INTERVAL 6 MONTH)),
+(2, 1120.00, 1020.00, DATE_SUB(NOW(), INTERVAL 3 MONTH)),
+-- Tunisianet prices
+(2, 1250.00, 1150.00, DATE_SUB(NOW(), INTERVAL 1 YEAR)),
+(2, 1220.00, 1120.00, DATE_SUB(NOW(), INTERVAL 6 MONTH)),
+(2, 1190.00, 1090.00, DATE_SUB(NOW(), INTERVAL 3 MONTH));
+-- ...existing code...

@@ -18,7 +18,7 @@ public class PriceHistory {
 
     @ManyToOne
     @JoinColumn(name = "product_id", nullable = false)
-    @JsonIgnoreProperties({"priceHistories", "caracteristiques"})
+    @JsonIgnoreProperties({"caracteristiques", "priceHistories", "priceAlerts"})
     private Product product;
 
     @Column(name = "price_before_discount")

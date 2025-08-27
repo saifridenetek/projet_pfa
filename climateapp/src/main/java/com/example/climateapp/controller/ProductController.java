@@ -1,8 +1,8 @@
 package com.example.climateapp.controller;
 
+import com.example.climateapp.dto.PriceHistoryDTO;
 import com.example.climateapp.dto.ProductDTO;
 import com.example.climateapp.entity.Product;
-import com.example.climateapp.entity.PriceHistory;
 import com.example.climateapp.mapper.ProductMapper;
 import com.example.climateapp.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,7 +45,7 @@ public class ProductController {
     }
 
     @GetMapping("/{id}/history")
-    public List<PriceHistory> getPriceHistory(@PathVariable Integer id) {
+    public List<PriceHistoryDTO> getPriceHistory(@PathVariable Integer id) {
         return productService.getPriceHistory(id);
     }
 

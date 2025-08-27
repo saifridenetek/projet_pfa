@@ -19,6 +19,7 @@ export class PriceHistoryComponent implements OnInit, AfterViewInit {
   error: string | null = null;
   chart: Chart | null = null;
   selectedPeriod = '6'; // months
+  private viewInitialized = false;
 
   constructor(private productService: ProductService) {}
 
@@ -27,8 +28,10 @@ export class PriceHistoryComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
+    this.viewInitialized = true;
+    // Try to create chart if data is already loaded
     if (this.priceHistory.length > 0) {
-      this.createChart();
+      setTimeout(() => this.createChart(), 0);
     }
   }
 
@@ -42,8 +45,9 @@ export class PriceHistoryComponent implements OnInit, AfterViewInit {
       next: (history) => {
         this.priceHistory = history;
         this.loading = false;
-        if (this.chartCanvas) {
-          this.createChart();
+        // Create chart after data is loaded and view is initialized
+        if (this.viewInitialized && this.chartCanvas) {
+          setTimeout(() => this.createChart(), 0);
         }
       },
       error: (err) => {
@@ -55,17 +59,34 @@ export class PriceHistoryComponent implements OnInit, AfterViewInit {
   }
 
   createChart() {
+    // Destroy existing chart if it exists
     if (this.chart) {
       this.chart.destroy();
+      this.chart = null;
     }
 
-    if (!this.chartCanvas || this.priceHistory.length === 0) return;
+    // Ensure we have the canvas element and data
+    if (!this.chartCanvas || !this.chartCanvas.nativeElement || this.priceHistory.length === 0) {
+      console.log('Cannot create chart: canvas or data not ready', {
+        canvas: !!this.chartCanvas,
+        element: !!this.chartCanvas?.nativeElement,
+        dataLength: this.priceHistory.length
+      });
+      return;
+    }
 
     const ctx = this.chartCanvas.nativeElement.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) {
+      console.error('Could not get canvas context');
+      return;
+    }
 
     // Filter data by selected period
     const filteredData = this.filterDataByPeriod();
+    if (filteredData.length === 0) {
+      console.log('No data available for selected period');
+      return;
+    }
 
     const config: ChartConfiguration = {
       type: 'line',
@@ -121,7 +142,12 @@ export class PriceHistoryComponent implements OnInit, AfterViewInit {
       }
     };
 
-    this.chart = new Chart(ctx, config);
+    try {
+      this.chart = new Chart(ctx, config);
+      console.log('Chart created successfully with', filteredData.length, 'data points');
+    } catch (error) {
+      console.error('Error creating chart:', error);
+    }
   }
 
   filterDataByPeriod(): PriceHistory[] {
