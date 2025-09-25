@@ -8,6 +8,10 @@ import com.example.climateapp.entity.ProductCaracteristiques;
 public class ProductMapper {
 
     public static ProductDTO toDTO(Product product) {
+        return toDTO(product, null);
+    }
+    
+    public static ProductDTO toDTO(Product product, Double realCurrentPrice) {
         if (product == null) {
             return null;
         }
@@ -25,7 +29,7 @@ public class ProductMapper {
         productDTO.setMainImageUrl(product.getMainImageUrl());
         productDTO.setScrapingDate(product.getScrapingDate());
         productDTO.setCreatedAt(product.getCreatedAt());
-        productDTO.setCurrentPrice(product.getCurrentPrice());
+        productDTO.setCurrentPrice(realCurrentPrice != null ? realCurrentPrice : product.getCurrentPrice());
         
         if (product.getCaracteristiques() != null) {
             productDTO.setCaracteristiques(toCaracteristiquesDTO(product.getCaracteristiques()));

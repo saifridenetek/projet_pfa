@@ -10,8 +10,13 @@ import { Product } from '../../shared/models/product.model';
 })
 export class ProductDetailPageComponent implements OnInit {
   product: Product | null = null;
+  bestPriceProduct: Product | null = null;
+  pricesBySource: {[key: string]: number} = {};
   loading = false;
   error: string | null = null;
+  
+  // Expose Object.keys to template
+  Object = Object;
   
   constructor(
     private route: ActivatedRoute,
@@ -39,12 +44,36 @@ export class ProductDetailPageComponent implements OnInit {
     this.productService.getProductById(Number(productId)).subscribe({
       next: (product) => {
         this.product = product;
+        this.loadPricesBySource(Number(productId));
+        this.loadBestPriceProduct(Number(productId));
         this.loading = false;
       },
       error: (err) => {
         this.error = 'Erreur lors du chargement du produit: ' + err;
         this.loading = false;
         console.error('Error loading product:', err);
+      }
+    });
+  }
+
+  loadPricesBySource(productId: number): void {
+    this.productService.getPricesBySource(productId).subscribe({
+      next: (prices) => {
+        this.pricesBySource = prices;
+      },
+      error: (err) => {
+        console.error('Error loading prices by source:', err);
+      }
+    });
+  }
+
+  loadBestPriceProduct(productId: number): void {
+    this.productService.getBestPriceProduct(productId).subscribe({
+      next: (bestProduct) => {
+        this.bestPriceProduct = bestProduct;
+      },
+      error: (err) => {
+        console.error('Error loading best price product:', err);
       }
     });
   }
@@ -68,5 +97,16 @@ export class ProductDetailPageComponent implements OnInit {
     if (btu <= 12000) return '1200';
     if (btu <= 18000) return '1650';
     return '2200';
+  }
+
+  getSourceLogo(source: string): string {
+    switch (source.toLowerCase()) {
+      case 'tunisianet':
+        return 'assets/images/tunisianet-logo.png';
+      case 'mytek':
+        return 'assets/images/mytek-logo.png';
+      default:
+        return 'assets/images/default-store.png';
+    }
   }
 }

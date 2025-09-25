@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface PriceHistoryRepository extends JpaRepository<PriceHistory, Integer> {
     List<PriceHistory> findByProductId(Integer productId);
+    List<PriceHistory> findByProductIdOrderByRecordedAtDesc(Integer productId);
 }

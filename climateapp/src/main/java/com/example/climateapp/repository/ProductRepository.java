@@ -11,7 +11,10 @@ import java.util.List;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Integer> {
-    @Query(value = "SELECT p.* FROM products p INNER JOIN price_history ph ON p.id = ph.product_id ORDER BY ph.final_price ASC LIMIT :limit", nativeQuery = true)
+    @Query(value = "SELECT DISTINCT p.* FROM products p " +
+            "INNER JOIN price_history ph ON p.id = ph.product_id " +
+            "ORDER BY p.current_price ASC " +
+            "LIMIT :limit", nativeQuery = true)
     List<Product> findCheapestProducts(@Param("limit") int limit);
 
     @Query("SELECT p FROM Product p JOIN p.caracteristiques c " +
@@ -25,4 +28,11 @@ public interface ProductRepository extends JpaRepository<Product, Integer> {
                                   @Param("mode") ProductCaracteristiques.CoolingMode mode,
                                   @Param("inverter") Boolean inverter,
                                   @Param("availability") Product.Disponibilite availability);
+
+    @Query("SELECT p FROM Product p JOIN p.caracteristiques c " +
+            "WHERE c.brand = :brand AND c.btu = :btu")
+    List<Product> findSimilarProducts(@Param("brand") String brand, 
+                                     @Param("btu") Integer btu);
+
+    List<Product> findBySource(String source);
 }

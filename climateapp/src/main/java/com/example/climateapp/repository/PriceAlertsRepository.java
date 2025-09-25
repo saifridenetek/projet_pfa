@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface PriceAlertsRepository extends JpaRepository<PriceAlerts, Integer> {
     List<PriceAlerts> findByEmailAndIsActive(String email, Boolean isActive);
+    List<PriceAlerts> findByIsActive(Boolean isActive);
 }

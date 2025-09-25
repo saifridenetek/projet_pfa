@@ -72,8 +72,26 @@
           <div class="display-4 text-primary fw-bold">{{ getCurrentPrice(product) }} TND</div>
           <p class="text-muted">Meilleur prix disponible</p>
           
-          <a [href]="product.url" target="_blank" class="btn btn-primary btn-lg w-100">
-            <i class="bi bi-cart-plus"></i> Acheter sur {{ product.source | titlecase }}
+          <!-- Prix par source -->
+          <div class="mb-3" *ngIf="pricesBySource && Object.keys(pricesBySource).length > 0">
+            <h6 class="text-start">Prix par site :</h6>
+            <div class="row text-start">
+              <div class="col-6" *ngFor="let source of Object.keys(pricesBySource)">
+                <div class="border rounded p-2 mb-2">
+                  <div class="d-flex align-items-center">
+                    <i class="bi bi-shop me-2 text-secondary"></i>
+                    <div>
+                      <div class="fw-bold">{{ source | titlecase }}</div>
+                      <div class="text-primary">{{ pricesBySource[source] }} TND</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <a [href]="(bestPriceProduct || product).url" target="_blank" class="btn btn-primary btn-lg w-100">
+            <i class="bi bi-cart-plus"></i> Acheter sur {{ (bestPriceProduct || product).source | titlecase }}
           </a>
         </div>
       </div>

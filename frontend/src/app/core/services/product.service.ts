@@ -26,6 +26,14 @@ export class ProductService {
     return this.apiService.get<PriceHistory[]>(`/products/${productId}/history`);
   }
 
+  getPricesBySource(productId: number): Observable<{[key: string]: number}> {
+    return this.apiService.get<{[key: string]: number}>(`/products/${productId}/prices-by-source`);
+  }
+
+  getBestPriceProduct(productId: number): Observable<Product> {
+    return this.apiService.get<Product>(`/products/${productId}/best-price-product`);
+  }
+
   getFilteredProducts(filter: ProductFilter): Observable<Product[]> {
     const params: any = {};
     if (filter.brand) params.brand = filter.brand;
@@ -38,7 +46,14 @@ export class ProductService {
   }
 
   createPriceAlert(alert: PriceAlert): Observable<PriceAlert> {
-    return this.apiService.post<PriceAlert>('/alerts', alert);
+    // Transformer le format pour correspondre à ce que le backend attend
+    const backendAlert = {
+      email: alert.email,
+      product: { id: alert.productId },
+      targetPrice: alert.targetPrice,
+      isActive: alert.isActive
+    };
+    return this.apiService.post<PriceAlert>('/alerts', backendAlert);
   }
 
   getAlertsByEmail(email: string): Observable<PriceAlert[]> {

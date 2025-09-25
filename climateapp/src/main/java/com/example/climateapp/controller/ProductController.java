@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestController
@@ -31,7 +32,10 @@ public class ProductController {
     public List<ProductDTO> getAllProducts() {
         return productService.getAllProducts()
                 .stream()
-                .map(ProductMapper::toDTO)
+                .map(product -> {
+                    Double bestPrice = productService.getBestPrice(product.getId());
+                    return ProductMapper.toDTO(product, bestPrice);
+                })
                 .collect(Collectors.toList());
     }
 
@@ -41,7 +45,8 @@ public class ProductController {
         if (product == null) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(ProductMapper.toDTO(product));
+        Double bestPrice = productService.getBestPrice(product.getId());
+        return ResponseEntity.ok(ProductMapper.toDTO(product, bestPrice));
     }
 
     @GetMapping("/{id}/history")
@@ -49,11 +54,34 @@ public class ProductController {
         return productService.getPriceHistory(id);
     }
 
+    @GetMapping("/{id}/prices-by-source")
+    public Map<String, Double> getPricesBySource(@PathVariable Integer id) {
+        return productService.getCurrentPricesBySource(id);
+    }
+
+    @GetMapping("/{id}/best-price")
+    public Double getBestPrice(@PathVariable Integer id) {
+        return productService.getBestPrice(id);
+    }
+
+    @GetMapping("/{id}/best-price-product")
+    public ResponseEntity<ProductDTO> getBestPriceProduct(@PathVariable Integer id) {
+        Product bestPriceProduct = productService.getBestPriceProduct(id);
+        if (bestPriceProduct == null) {
+            return ResponseEntity.notFound().build();
+        }
+        Double bestPrice = productService.getBestPrice(id);
+        return ResponseEntity.ok(ProductMapper.toDTO(bestPriceProduct, bestPrice));
+    }
+
     @GetMapping("/cheapest")
     public List<ProductDTO> getCheapestProducts() {
         return productService.getCheapestProducts(5)
                 .stream()
-                .map(ProductMapper::toDTO)
+                .map(product -> {
+                    Double bestPrice = productService.getBestPrice(product.getId());
+                    return ProductMapper.toDTO(product, bestPrice);
+                })
                 .collect(Collectors.toList());
     }
 
@@ -66,7 +94,10 @@ public class ProductController {
             @RequestParam(required = false) String availability) {
         return productService.getFilteredProducts(brand, btu, mode, inverter, availability)
                 .stream()
-                .map(ProductMapper::toDTO)
+                .map(product -> {
+                    Double bestPrice = productService.getBestPrice(product.getId());
+                    return ProductMapper.toDTO(product, bestPrice);
+                })
                 .collect(Collectors.toList());
     }
 }

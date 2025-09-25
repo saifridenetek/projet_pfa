@@ -228,25 +228,35 @@ async function createAlert(event) {
     const formData = new FormData(event.target);
     const alertData = {
         email: formData.get('email'),
-        product: { id: formData.get('product-select') },
+        product: { id: parseInt(formData.get('product-select')) },
         targetPrice: parseFloat(formData.get('target-price'))
     };
     
     try {
-        // Mock alert creation
-        showSuccess('alert-form', 'Alerte créée avec succès!');
-        event.target.reset();
-        
-        // In production, uncomment:
-        // const response = await fetch(`${API_BASE_URL}/alerts`, {
-        //     method: 'POST',
-        //     headers: { 'Content-Type': 'application/json' },
-        //     body: JSON.stringify(alertData)
-        // });
-        
+        // Envoi réel à l'API backend
+        const response = await fetch(`${API_BASE_URL}/alerts`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(alertData)
+        });
+
+        if (response.ok) {
+            showSuccess('alert-form', 'Alerte créée avec succès!');
+            event.target.reset();
+        } else {
+            // Essayer d'extraire le message d'erreur du backend
+            let errorMsg = 'Erreur serveur: ' + response.status;
+            try {
+                const errorData = await response.json();
+                if (errorData && errorData.message) {
+                    errorMsg += ' - ' + errorData.message;
+                }
+            } catch {}
+            showError('alert-form', `Erreur lors de la création de l'alerte: ${errorMsg}`);
+        }
     } catch (error) {
         console.error('Error creating alert:', error);
-        showError('alert-form', 'Erreur lors de la création de l\'alerte');
+        showError('alert-form', `Erreur lors de la création de l'alerte: ${error}`);
     }
 }
 
